@@ -824,7 +824,7 @@ def Stream(streamlink, http, url, argstr, quality):
         if LOGLEVEL in ["trace", "debug"]:
             logger.root.setLevel(LOGLEVEL)
 
-        pluginname = ""
+        pluginname = streamlink.resolve_url(url)[0] if plugin else ""
         if not plugin:
             pluginname, pluginclass, resolved_url = streamlink.resolve_url(url)
             plugin = plugin(resolved_url)
