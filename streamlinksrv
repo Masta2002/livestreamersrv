@@ -834,6 +834,9 @@ def Stream(streamlink, http, url, argstr, quality):
             log_current_arguments(streamlink, args, url, quality)
 
         LOGGER.info("Found matching plugin {0} for URL {1}".format(pluginname, url))
+        if pluginname == "youtube":
+            # YouTube refuses the default streamlink User-Agent (UNPLAYABLE / consent page)
+            streamlink.set_option("http-headers", {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"})
         if args:
             streams = plugin.streams(stream_types=args.stream_types, sorting_excludes=args.stream_sorting_excludes)
 
